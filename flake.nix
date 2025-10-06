@@ -11,31 +11,6 @@
             {
               imports = [ "${inputs.nixpkgs}/nixos/modules/virtualisation/qemu-vm.nix" ];
 
-              system.replaceDependencies.replacements =
-                let
-                  glib_test = pkgs.glib.overrideAttrs (_: {
-                    version = "2.86.0";
-                    src = pkgs.fetchurl {
-                      url = "mirror://gnome/sources/glib/2.86/glib-2.86.0.tar.xz";
-                      hash = "sha256-tXOZctc3z7DW/R5/Fj3+ZQ4uA3QLs7jUCOTR+upYDW0=";
-                    };
-                  });
-                in
-                (
-                  (builtins.map
-                    (output: {
-                      oldDependency = pkgs.glib.${output};
-                      newDependency = glib_test.${output};
-                    })
-                    [
-                      "bin"
-                      "out"
-                      "dev"
-                      "devdoc"
-                    ]
-                  )
-                );
-
               environment = {
                 # enableDebugInfo = true;
                 systemPackages = with pkgs; [
